@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://chemapps.stolaf.edu/jmol/jsmol/JSmol.min.nojq.js"></script>
+</head>
+<body style="margin:0;background:white;">
+<script>
+  var jmolApplet0;
+  jmol_isReady = function(applet) {};
+
+  var script = 'load "https://files.rcsb.org/download/1EOT.pdb"; '
+    + 'spacefill off; wireframe off; cartoons on; color structure; spin off; '
+    + 'set echo top center; echo 1EOT;';
+
+  var Info = {
+    width: 400, height: 400,
+    debug: false, color: "white",
+    use: "HTML5",
+    j2sPath: "https://chemapps.stolaf.edu/jmol/jsmol/j2s",
+    serverURL: "https://chemapps.stolaf.edu/jmol/jsmol/php/jsmol.php",
+    readyFunction: jmol_isReady,
+    script: script,
+    disableInitialConsole: true
+  };
+
+  jmolApplet0 = Jmol.getApplet("jmolApplet0", Info);
+  document.write(Jmol.getAppletHtml(jmolApplet0));
+</script>
+
+<br>
+<script>
+  function btn(s,t){ Jmol.jmolButton(jmolApplet0,s,t); }
+  btn("if(_spinning);spin off;else;spin on;endif","toggle spin");
+  btn('reset;load "https://files.rcsb.org/download/1EOT.pdb";spacefill off;wireframe off;cartoons on;color structure;spin off;set echo top center;echo 1EOT;',"reset");
+  btn("select all;cartoons off;trace 40;select cys;wireframe 80;ssbonds 40;","disulphide");
+  btn("cartoons on;color structure;","color structure");
+</script>
+</body>
+</html>
